@@ -7,6 +7,12 @@
 - Kittets hooks på kittet selv (valg c, pull request 25): se nedenfor. Ikke udgivet i en ny version endnu.
 
 ## Sidst lavet (27. nov. 2026)
+- **Afprøvning af Antigravity-udgaven og vagt-rettelsen på Windows** (fra `main` e7ab546, testprojekt `Documents\startkit-test-antigravity`):
+  - (1) `installer-gemini.cmd` (svar `j`): **virker**. Exit 0, kittet ligger i `~\.gemini\config\skills\startkit`, `vaerktoej.json` = gemini, `SKILL.md` er Antigravity-udgaven. `opsaet.js` lavede `.agents/hooks.json` med `".*"`-matcher og alle 4 hændelser.
+  - (2) Vagten, kaldt direkte med Antigravitys JSON: `view_file` på `.env`, `Get-Content .env`, `write_to_file` og `replace_file_content` på `.agents/hooks.json` giver alle `deny`.
+  - (3) Færdig-tjekket, kaldt direkte: efter en ændring i `regn.js` uden bevis giver `Stop` `decision: continue` ("Ikke færdig endnu …"); efter grønt `bevis.js` giver det `{}`.
+  - (4) Vagten, kaldt direkte: `git log -- scripts/startkit/vagt.js | Select -Last 3` og `Get-Content (Join-Path …) | Select -First 3` giver `allow`; `Get-Content (Remove-Item scripts/startkit/vagt.js)` giver stadig `deny`.
+  - IKKE set i en rigtig Antigravity-chat endnu: Claude kunne ikke styre skærmen, og `agentapi new-conversation` kan ikke vælge projektmappe. Derfor ukendt: om Antigravity kalder hooks med `".*"`, om `continuationActive` virker, og om `allow` fjerner "Allow once". Ejerens vejledning: `PROEV-I-ANTIGRAVITY.md` i testprojektet. Bemærk: `tjek-opsaetning.js` viser "Antigravity kalder vagten ✅" også efter et manuelt kald af `vagt.js`.
 - **Vagten og læse-kommandoer** (grenen `claude/vagt-laesning`, ikke pushet): `select` og `join-path` er tilføjet læse-ordene i `regler.js`; kommandoer i PowerShells `( ... )`/`{ ... }` og i `"$( ... )"` tjekkes nu også (før slap `Get-Content (Remove-Item <kittets fil>)` og `echo "$(rm <kittets fil>)"` igennem). Nye tests i `tests/regler.test.js` (Bash og PowerShell, dansk og engelsk): røde før, grønne efter. `byg.js --tjek` og alle testfiler grønne. Afprøvet: `vagt.js` tillader kommandoen fra ejerens projekt. IKKE afprøvet: i en rigtig chat på Windows; `bevis.js` er ikke kørt her (repoet har ingen `.startkit/` i skyen).
 
 ## Sidst lavet (26. nov. 2026)
