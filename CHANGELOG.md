@@ -8,7 +8,7 @@ All editions are betas. None of them has been tried in Codex by the person who m
 
 ## Not released yet
 
-Nothing yet.
+- **The done-check in Antigravity stops at most once per turn:** in a real Antigravity chat (Nov 29, 2026) it stopped twice in a row, because Antigravity sent `continuationActive: false` even on the stop after a "continue". What showed the second stop was `executionNum` (0 on the first stop of a turn, 1 after). The done-check now lets the AI stop when `executionNum` is greater than 0. Without the fix, the chat could keep being stopped for as long as the proof was not green. New test in `tests/gemini.test.js` in both languages.
 
 ## 0.11.0-beta (November 27, 2026)
 

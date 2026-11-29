@@ -8,7 +8,7 @@ Alle udgaver er betaer. Ingen af dem er afprøvet i Codex af den, der har lavet 
 
 ## Ikke udgivet endnu
 
-Intet endnu.
+- **Færdig-tjekket i Antigravity stopper højst én gang pr. tur:** i en rigtig Antigravity-chat (29. nov. 2026) stoppede det to gange i træk, fordi Antigravity sendte `continuationActive: false` også ved stoppet efter et "continue". Det, der viste andet stop, var `executionNum` (0 ved første stop i en tur, 1 bagefter). Færdig-tjekket lader nu AI'en stoppe, når `executionNum` er større end 0. Uden rettelsen kunne chatten blive ved med at blive stoppet, så længe beviset ikke var grønt. Ny test i `tests/gemini.test.js` på begge sprog.
 
 ## 0.11.0-beta (27. november 2026)
 

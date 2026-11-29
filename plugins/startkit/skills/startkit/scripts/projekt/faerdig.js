@@ -14,7 +14,9 @@ function stopOk() { if (erAgy) fs.writeSync(1, "{}"); process.exit(0); }
 try {
   const input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
   if ("continuationActive" in input || "conversationId" in input) erAgy = true;
-  if (input.stop_hook_active || input.continuationActive) stopOk(); // er allerede blevet bedt om det én gang
+  // Er allerede blevet bedt om det én gang i denne tur. Antigravity sendte i en rigtig chat continuationActive=false
+  // ved andet stop; det, der viste det, var executionNum (0 ved første stop i en tur, 1 efter et "continue").
+  if (input.stop_hook_active || input.continuationActive || Number(input.executionNum) > 0) stopOk();
   const r = rod(input.cwd);
   if (!r) stopOk(); // ikke et git-projekt: intet at sammenligne med
   const start = laesStart(input.session_id || input.conversationId);

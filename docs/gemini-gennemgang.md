@@ -104,7 +104,7 @@ Kilder brugt i denne del:
   - `PreToolUse` output: `{ "decision": "allow" | "deny" | "ask" | "force_ask", "reason": "..." }` (kan også indeholde `permissionOverrides` og `overwrite`).
   - `PostToolUse` input: `{ "toolCall": { "id": "...", "name": "run_command", "args": { ... } }, "stepIdx": 5, "error": "exit status 1", ... }` — output: `{}`.
   - `SessionStart` output: `{ "injectSteps": [{ "systemMessage": { "systemMessage": "..." } }] }`.
-  - `Stop` input: `{ "executionNum": 1, "terminationReason": "NO_TOOL_CALL", "error": "", "fullyIdle": true, "continuationActive": true, ... }` (`continuationActive` svarer til `stop_hook_active`).
+  - `Stop` input: `{ "executionNum": 1, "terminationReason": "NO_TOOL_CALL", "error": "", "fullyIdle": true, "continuationActive": true, ... }` (`continuationActive` svarer til `stop_hook_active`). **Rettelse 29. nov. 2026:** i en rigtig chat var `continuationActive` `false` ved alle stop, også efter et "continue"; `executionNum` var 0 ved første stop i en tur og 1 bagefter. Websiden antigravity.google/docs/hooks nævner slet ikke `continuationActive`. `faerdig.js` bruger derfor også `executionNum > 0`.
   - `Stop` output: `{ "decision": "continue", "reason": "..." }` (alle andre værdier end `"continue"` lader agenten stoppe).
 - **Begrænsninger / manglende detaljer:**
   - Kun `"type": "command"` er understøttet (køres med `cmd /c` på Windows og `sh -c` på Mac/Linux).
