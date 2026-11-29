@@ -1,5 +1,6 @@
 .claude/
-.startkit/
+.startkit/*
+!.startkit/config.json
 node_modules/
 *.zip
 .env
