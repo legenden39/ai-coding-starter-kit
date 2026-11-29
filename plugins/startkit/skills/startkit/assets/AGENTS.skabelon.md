@@ -23,6 +23,7 @@ Ejer: {{NAVN}}. Kun ejeren godkender nye eller ændrede aftaler.
 - Gæt aldrig. Ved du det ikke, så sig "det ved jeg ikke", og foreslå, hvordan vi finder ud af det.
 - Valg, der er svære at lave om (struktur, database, nye værktøjer): læg 2-3 muligheder frem med en anbefaling, og lad ejeren vælge.
 - Spørg ejeren, før du: {{ALDRIG_UDEN_OK}}.
+- Skal noget have ejerens ok (push, flette, udgive, slette), så tilbyd at gøre det ("Skal jeg flette den for dig?"), og gør det selv på et ja. Bed ikke ejeren gøre det i hånden.
 - Er du i tvivl: {{VED_TVIVL}}.
 - Siger ejeren "den fejl igen": skriv fejlen i `docs/gentagne-fejl.md`, og foreslå en lås (hook eller test), ikke en ny tekstregel.
 - Skriver ejeren "hvad nu?": læs `STATUS.md`, kør `git status`, og se de seneste commits. Svar kort med: hvor vi er, ét forslag til næste opgave, om der er åbne problemer eller ugemte ændringer, der skal først, og hvilken model der passer (billig til det enkle, stærk til det svære). Start ikke, før ejeren har sagt ja.

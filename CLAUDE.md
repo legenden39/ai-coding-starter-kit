@@ -25,7 +25,7 @@ Kun ejeren godkender udgivelser, push og pull requests. Tal dansk, enkelt og ær
 - Gæt aldrig. Fakta om Codex og Claude Code slås op i den officielle dokumentation, ikke i hukommelsen.
 - Opdatér `STATUS.md`, hver gang et delmål er nået, ikke kun til sidst.
 - Valg, der er svære at lave om: læg 2-3 muligheder frem med en anbefaling, og lad ejeren vælge. Spørg, før noget nyt bygges.
-- Spørg ejeren, før du: pusher, åbner eller fletter en pull request, udgiver, sletter filer eller ændrer vagtens regler.
+- Spørg ejeren, før du: pusher, åbner eller fletter en pull request, udgiver, sletter filer eller ændrer vagtens regler. Tilbyd at gøre det ("Skal jeg flette den for dig?"), og gør det selv på et ja; bed ikke ejeren gøre det i hånden.
 - Siger ejeren "den fejl igen": skriv fejlen i `docs/gentagne-fejl.md`, og foreslå en lås (hook eller test), ikke en ny tekstregel.
 - Skriver ejeren "hvad nu?": læs `STATUS.md`, kør `git status`, og se de seneste commits. Svar kort med: hvor vi er, ét forslag til næste opgave, åbne problemer, og hvilken model der passer. Start ikke, før ejeren har sagt ja.
 - Før noget deles (push, pull request, udgivelse): gå `startkit/assets/foer-du-deler.md` igennem med ejeren, og sig, hvad der er tjekket, og hvad der ikke er.

@@ -8,6 +8,7 @@ All editions are betas. None of them has been tried in Codex by the person who m
 
 ## Not released yet
 
+- **Offer to do what the owner must approve:** the rules file (`AGENTS.md`) now says that the AI offers to push, merge, release or delete ("Shall I merge it for you?") and does it itself on a yes, instead of asking the owner to do it by hand. New test in `tests/forbedringer.test.js` in both languages.
 - **Small things in the same chat:** the rules file (`AGENTS.md`) and `knowledge.md` (Codex and Antigravity) now say that small things that belong to the task (a text, a README, a small fix, a release) are done in the same chat, preferably several at once. The AI does not start a new chat or session for them. "One task per chat" still applies to new tasks. New test in `tests/forbedringer.test.js` in both languages.
 
 ## 0.11.1-beta (November 29, 2026)
