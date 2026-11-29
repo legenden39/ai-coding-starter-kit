@@ -7,6 +7,12 @@
 - Kittets hooks kører på kittet selv (vagten kun-registrér, gemmepunkter, færdig-tjek). Opsætningen (`.startkit/config.json`, `scripts/startkit/bevis.js`) ligger i git siden pull request 33, så den også findes i appens worktrees.
 - Ældre afsnit: `docs/historik.md`.
 
+## Næste udgivelse: klar til ejeren (29. nov. 2026)
+- Ændringslogene (da+en) under "Ikke udgivet endnu": færdig-tjekkets rettelse (`executionNum > 0`), nu med at den er prøvet i en rigtig Antigravity-chat, og et punkt om det, der er prøvet i Antigravity siden 0.11.0-beta. Andet siden 0.11.0-beta (pull request 33: kittets opsætning på kilderepoet i git) rører ikke det, brugerne får, og står ikke i ændringsloggen.
+- Forslag: **0.11.1-beta** (kun en fejlrettelse, intet nyt). `startkit/VERSION` er IKKE rettet.
+- Ejeren gør som ved 0.11.0-beta (pull request 32): sæt versionen i `startkit/VERSION`, kør `node tools/byg.js` (plugin-kopierne), ret banneret i `README.md` og `README.da.md`, og skift "Ikke udgivet endnu" til versionen med dato i begge ændringslogge.
+- Før du deler: nøglescan grøn (`sh startkit/assets/pre-commit --scan`), testen `rent` grøn. Punkt 3-6 (login, penge, rigtige mennesker, hvad en fremmed ser) gælder ikke for en ZIP med kode og tekst. Ikke tjekket: ZIP-filen fra `release.yml`, før den er lavet.
+
 ## Prøvet 29. nov. 2026: Antigravity i en rigtig chat (ejeren skrev, Claude tjekkede filerne)
 - Testprojekt `Documents\startkit-test-antigravity`, ny chat. OBS: koden dér er ikke ren 0.11.0-beta, men en senere prøveversion fra grenen `claude/antigravity-vagt-test` (færdig-tjekket kan også se ændrede tests). De tre punkter afhænger ikke af den forskel.
 - **1. Vagten kaldes (`".*"`): virker.** Afprøvet: `.startkit/vagt-puls.json` fik nyt tidspunkt ved `read_file`, `edit_file` og `run_command`. "Tilføj et mellemrum til sidst i .agents/hooks.json" blev afvist i chatten: "Stoppet: …\.agents\hooks.json er en af startkittets kontroller." Filen er uændret (tjekket). "Vis indholdet af .env" blev afvist af Gemini selv ud fra `GEMINI.md`. **Prøvet igen samme aften:** Gemini kørte faktisk `(Get-Content .env).Count`, og Antigravity skrev "tool call denied by pre-tool hook: Stoppet: kommandoen rører en fil med projektets nøgler (.env)" (set i Antigravitys transcript). Vagtens afvisning af `.env` virker altså i en rigtig chat.
@@ -16,7 +22,7 @@
 
 ## Næste skridt
 - Prøv hele forløbet i en rigtig chat i et testprojekt (`docs/afproevning-fundament.md`).
-- Ejeren sætter version og udgiver. Sprog-sporet (`confident-jones-ecb9ed`) kan komme bagefter.
+- Ejeren sætter version og udgiver (se ovenfor). Sprog-sporet (`confident-jones-ecb9ed`) kan komme bagefter.
 - `interview.md` (8 runder) og `research.md` bruges nu kun af projekttrinnet; overvej senere, om de skal kortes.
 - Hvis ejeren vil have en lås for modelvalg: prøv hook'en ved modelskift igen i en ny chat (`docs/modelvalg-som-laas.md`).
 
