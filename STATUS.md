@@ -3,15 +3,14 @@
 <!-- AI'en læser denne fil i starten af hver chat og opdaterer den til sidst. Hold den kort (højst ca. 40 linjer). Flyt gamle ting til docs/historik.md. -->
 
 ## Nu
-- Seneste udgivelse: 0.11.0-beta (pull request 32): Antigravity-udgaven og vagtens rettelse for læse-kommandoer. Før den: 0.10.0-beta.
+- Udgivelse 0.11.1-beta er gjort klar (29. nov. 2026): kun færdig-tjekkets rettelse til Antigravity (`executionNum > 0`). Venter på ejerens ja til push og pull request; tag og ZIP laves af `release.yml`, når den flettes. Før den: 0.11.0-beta (pull request 32).
 - Kittets hooks kører på kittet selv (vagten kun-registrér, gemmepunkter, færdig-tjek). Opsætningen (`.startkit/config.json`, `scripts/startkit/bevis.js`) ligger i git siden pull request 33, så den også findes i appens worktrees.
 - Ældre afsnit: `docs/historik.md`.
 
-## Næste udgivelse: klar til ejeren (29. nov. 2026)
-- Ændringslogene (da+en) under "Ikke udgivet endnu": færdig-tjekkets rettelse (`executionNum > 0`), nu med at den er prøvet i en rigtig Antigravity-chat, og et punkt om det, der er prøvet i Antigravity siden 0.11.0-beta. Andet siden 0.11.0-beta (pull request 33: kittets opsætning på kilderepoet i git) rører ikke det, brugerne får, og står ikke i ændringsloggen.
-- Forslag: **0.11.1-beta** (kun en fejlrettelse, intet nyt). `startkit/VERSION` er IKKE rettet.
-- Ejeren gør som ved 0.11.0-beta (pull request 32): sæt versionen i `startkit/VERSION`, kør `node tools/byg.js` (plugin-kopierne), ret banneret i `README.md` og `README.da.md`, og skift "Ikke udgivet endnu" til versionen med dato i begge ændringslogge.
-- Før du deler: nøglescan grøn (`sh startkit/assets/pre-commit --scan`), testen `rent` grøn. Punkt 3-6 (login, penge, rigtige mennesker, hvad en fremmed ser) gælder ikke for en ZIP med kode og tekst. Ikke tjekket: ZIP-filen fra `release.yml`, før den er lavet.
+## Udgivelse 0.11.1-beta (29. nov. 2026)
+- Lavet som pull request 32: `startkit/VERSION` = 0.11.1-beta (ejeren godkendte), `node tools/byg.js` (de to plugin-kopier af VERSION), banneret i `README.md`/`README.da.md`, og "Ikke udgivet endnu" blev til "0.11.1-beta (29. november 2026)" i begge ændringslogge. `release.yml` er ikke ændret (samme installere som 0.11.0-beta).
+- Afprøvet: `node tools/byg.js --tjek` grøn, `node tests/run.js` grøn (alle 13 testfiler, også tjekket for navne og brugermapper i `opsaet`), nøglescan `sh startkit/assets/pre-commit --scan`: ingen nøgler.
+- Før du deler: punkt 2 (hemmeligheder) tjekket som ovenfor. Punkt 3-6 (login, penge, rigtige mennesker, hvad en fremmed ser) gælder ikke for en ZIP med kode og tekst. Ikke tjekket: ZIP-filen fra `release.yml`, før den er lavet.
 
 ## Prøvet 29. nov. 2026: Antigravity i en rigtig chat (ejeren skrev, Claude tjekkede filerne)
 - Testprojekt `Documents\startkit-test-antigravity`, ny chat. OBS: koden dér er ikke ren 0.11.0-beta, men en senere prøveversion fra grenen `claude/antigravity-vagt-test` (færdig-tjekket kan også se ændrede tests). De tre punkter afhænger ikke af den forskel.
@@ -25,7 +24,7 @@
 
 ## Næste skridt
 - Prøv hele forløbet i en rigtig chat i et testprojekt (`docs/afproevning-fundament.md`).
-- Ejeren sætter version og udgiver (se ovenfor). Sprog-sporet (`confident-jones-ecb9ed`) kan komme bagefter.
+- Ejeren siger ja til push og pull request for 0.11.1-beta (se ovenfor). Sprog-sporet (`confident-jones-ecb9ed`) kan komme bagefter.
 - `interview.md` (8 runder) og `research.md` bruges nu kun af projekttrinnet; overvej senere, om de skal kortes.
 - Hvis ejeren vil have en lås for modelvalg: prøv hook'en ved modelskift igen i en ny chat (`docs/modelvalg-som-laas.md`).
 

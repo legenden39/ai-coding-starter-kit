@@ -9,6 +9,11 @@ All editions are betas. None of them has been tried in Codex by the person who m
 ## Not released yet
 
 - **Small things in the same chat:** the rules file (`AGENTS.md`) and `knowledge.md` (Codex and Antigravity) now say that small things that belong to the task (a text, a README, a small fix, a release) are done in the same chat, preferably several at once. The AI does not start a new chat or session for them. "One task per chat" still applies to new tasks. New test in `tests/forbedringer.test.js` in both languages.
+
+## 0.11.1-beta (November 29, 2026)
+
+A bug fix for the done-check in Antigravity. Nothing new besides that.
+
 - **The done-check in Antigravity stops at most once per turn:** in a real Antigravity chat (Nov 29, 2026) it stopped twice in a row, because Antigravity sent `continuationActive: false` even on the stop after a "continue". What showed the second stop was `executionNum` (0 on the first stop of a turn, 1 after). The done-check now lets the AI stop when `executionNum` is greater than 0. Without the fix, the chat could keep being stopped for as long as the proof was not green. New test in `tests/gemini.test.js` in both languages. The fix has been tried in a real Antigravity chat (Nov 29, 2026) with a test that was changed and not run: Antigravity's transcript shows exactly one stop, and the next stop went through.
 - **Tried in a real Antigravity chat (Nov 29, 2026, Windows):** three things that were unknown in 0.11.0-beta. The guard is called with the matcher `".*"` (on reading, editing and commands), and it denied both a change to `.agents/hooks.json` and a command that read `.env`. The done-check stops the turn when the proof is not green. Whether `allow` removes "Allow once" is not certain: no button came up for one command, but that was seen only once. The test used a slightly later trial version than 0.11.0-beta; the difference does not touch these three things. The whole `/startkit` flow in Antigravity has still not been run through.
 
