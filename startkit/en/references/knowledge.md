@@ -24,7 +24,7 @@ Solution: `AGENTS.md` of about 60 lines at most with the fixed rules. Everything
 
 Problem: "It gets dumber the longer we work." / "It suddenly thinks for a very long time."
 Cause: A chat has a limited memory (context). When it is nearly full, older parts are compressed, and details are lost. Everything in the chat is sent along every time, so a long chat is also expensive.
-Solution: One task per chat. When the task is finished: update `STATUS.md`, and start a new chat (`/new`). If you are in the middle of something long, use `/compact` before it does it itself. `STATUS.md` is what carries knowledge from one session to the next, not the chat's memory.
+Solution: One task per chat. When the task is finished: update `STATUS.md`, and start a new chat (`/new`). If you are in the middle of something long, use `/compact` before it does it itself. `STATUS.md` is what carries knowledge from one session to the next, not the chat's memory. But not for small things: a small fix, a text or a release that belongs to what you just did is done in the same chat, preferably several at once. A new chat has to read everything from the start, and that costs time and tokens too.
 
 ## 4. The overview from one session to the next comes from one file, not from memory
 

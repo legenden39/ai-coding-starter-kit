@@ -102,6 +102,10 @@ tjek("codex: ingen statuslinje eller Claude-indstillinger i Codex' fil", !/statu
 // ---- ugentligt sikkerhedstjek ----
 tjek("da: regelfilen har det ugentlige sikkerhedstjek, der kun læser", /Én gang om ugen: tilbyd et sikkerhedstjek, der kun læser/.test(laes("assets", "AGENTS.skabelon.md")));
 tjek("en: regelfilen har det ugentlige sikkerhedstjek, der kun læser", /Once a week: offer a security check that only reads/.test(laes("en", "assets", "AGENTS.template.md")));
+// ---- små ting i samme chat, ikke en ny chat/session for hver ----
+tjek("da: regelfilen siger, at små ting tages med i samme chat", /Start ikke en ny chat eller session for dem/.test(laes("assets", "AGENTS.skabelon.md")));
+tjek("en: regelfilen siger, at små ting tages med i samme chat", /Do not start a new chat or session for them/.test(laes("en", "assets", "AGENTS.template.md")));
+tjek("viden (codex+antigravity, da+en) siger: ikke ny chat for små ting", [["references", "viden.md"], ["gemini", "references", "viden.md"]].every((p) => /Men ikke for små ting/.test(laes(...p))) && [["en", "references", "knowledge.md"], ["gemini", "en", "references", "knowledge.md"]].every((p) => /But not for small things/.test(laes(...p))));
 tjek("projekttrinnet foreslår forbud mod direkte udrulning, på begge sprog", /den direkte kommando forbydes/.test(laes("references", "projekt-trin.md")) && /the direct command is forbidden/.test(laes("en", "references", "project-steps.md")));
 
 slut("forbedringer");

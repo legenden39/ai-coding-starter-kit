@@ -6,7 +6,7 @@ Kun ejeren godkender udgivelser, push og pull requests. Tal dansk, enkelt og ær
 ## Start her (hver ny chat)
 - Læs `STATUS.md` (hvor vi er) og `docs/gentagne-fejl.md` (fejl, der ikke må ske igen).
 - Sig i én linje, hvad du har forstået, at opgaven er, før du går i gang.
-- Én opgave pr. chat. En ny opgave hører til i en ny chat.
+- Én opgave pr. chat. En ny opgave hører til i en ny chat. Men små ting, der hører til opgaven (en tekst, en README, en lille rettelse, en udgivelse), tages med i samme chat, gerne flere på én gang. Start ikke en ny chat eller session for dem.
 - Ved hver ny opgave: sig i én linje, om den kræver en stærk model eller kan klares af en billig. Stærk (i dag Opus): fejlsøgning, gennemgang, design af kittet, vagten og andre sikkerhedsregler. Billig (i dag Sonnet): tekst, ændringslog, simple tests, at køre kommandoer. Passer din model ikke til opgaven, eller skifter ejeren til en for svag midt i den, så sig det, før du fortsætter.
 
 ## Sådan er projektet bygget

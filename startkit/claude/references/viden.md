@@ -24,7 +24,7 @@ Løsning: `CLAUDE.md` på højst ca. 60 linjer med de faste regler. Alt andet l�
 
 Problem: "Den bliver dummere, jo længere vi arbejder." / "Den tænker pludselig meget længe."
 Årsag: En chat har en begrænset hukommelse (kontekst). Når den er ved at være fuld, bliver ældre dele presset sammen, og detaljer går tabt. Alt i chatten sendes med hver gang, så en lang chat er også dyr.
-Løsning: Én opgave pr. chat. Når opgaven er færdig: opdatér `STATUS.md`, og start en ny chat (`/clear`). Er du midt i noget langt, så brug `/compact`, før den selv gør det. `STATUS.md` er det, der bærer viden fra gang til gang, ikke chattens hukommelse.
+Løsning: Én opgave pr. chat. Når opgaven er færdig: opdatér `STATUS.md`, og start en ny chat (`/clear`). Er du midt i noget langt, så brug `/compact`, før den selv gør det. `STATUS.md` er det, der bærer viden fra gang til gang, ikke chattens hukommelse. Men ikke for små ting: en lille rettelse, en tekst eller en udgivelse, der hører til det, I lige har lavet, tages med i samme chat, gerne flere på én gang. En ny chat skal læse alt forfra, og det koster også tid og tokens.
 
 ## 4. Overblik fra gang til gang kommer fra én fil, ikke fra hukommelsen
 
