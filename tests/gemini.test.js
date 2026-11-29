@@ -101,8 +101,11 @@ for (const sprog of ["da", "en"]) {
   // ---- faerdig.js (Stop) ----
   skriv(rod, "kode.js", "console.log(1);\n");
   const faerdig = (obj) => koer("node", [path.join(rod, "scripts", "startkit", "faerdig.js")], { cwd: rod, input: JSON.stringify(obj), env });
-  r = faerdig({ conversationId: sid, cwd: rod, continuationActive: false });
+  r = faerdig({ conversationId: sid, cwd: rod, continuationActive: false, executionNum: 0 });
   tjek(`gemini (${sprog}): faerdig.js blokerer med decision=continue uden bevis`, r.kode === 0 && JSON.parse(r.ud).decision === "continue", r.ud + r.fejl);
+  // Sådan så andet stop ud i en rigtig Antigravity-chat (29. nov. 2026): continuationActive var false, executionNum var 1.
+  r = faerdig({ conversationId: sid, cwd: rod, continuationActive: false, executionNum: 1 });
+  tjek(`gemini (${sprog}): faerdig.js tillader stop med {} når executionNum>0 (andet stop i samme tur)`, r.kode === 0 && r.ud.trim() === "{}", r.ud + r.fejl);
   r = faerdig({ conversationId: sid, cwd: rod, continuationActive: true });
   tjek(`gemini (${sprog}): faerdig.js tillader stop med {} når continuationActive=true`, r.kode === 0 && r.ud.trim() === "{}", r.ud + r.fejl);
 
