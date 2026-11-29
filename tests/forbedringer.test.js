@@ -106,6 +106,9 @@ tjek("en: regelfilen har det ugentlige sikkerhedstjek, der kun læser", /Once a 
 tjek("da: regelfilen siger, at små ting tages med i samme chat", /Start ikke en ny chat eller session for dem/.test(laes("assets", "AGENTS.skabelon.md")));
 tjek("en: regelfilen siger, at små ting tages med i samme chat", /Do not start a new chat or session for them/.test(laes("en", "assets", "AGENTS.template.md")));
 tjek("viden (codex+antigravity, da+en) siger: ikke ny chat for små ting", [["references", "viden.md"], ["gemini", "references", "viden.md"]].every((p) => /Men ikke for små ting/.test(laes(...p))) && [["en", "references", "knowledge.md"], ["gemini", "en", "references", "knowledge.md"]].every((p) => /But not for small things/.test(laes(...p))));
+// ---- tilbyd at gøre det, der kræver ejerens ok, i stedet for at bede ejeren gøre det ----
+tjek("da: regelfilen siger: tilbyd at flette, bed ikke ejeren gøre det i hånden", /Skal jeg flette den for dig\?[\s\S]*Bed ikke ejeren gøre det i hånden/.test(laes("assets", "AGENTS.skabelon.md")));
+tjek("en: regelfilen siger: tilbyd at flette, bed ikke ejeren gøre det i hånden", /Shall I merge it for you\?[\s\S]*Do not ask the owner to do it by hand/.test(laes("en", "assets", "AGENTS.template.md")));
 tjek("projekttrinnet foreslår forbud mod direkte udrulning, på begge sprog", /den direkte kommando forbydes/.test(laes("references", "projekt-trin.md")) && /the direct command is forbidden/.test(laes("en", "references", "project-steps.md")));
 
 slut("forbedringer");

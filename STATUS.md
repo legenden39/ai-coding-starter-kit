@@ -3,12 +3,12 @@
 <!-- AI'en læser denne fil i starten af hver chat og opdaterer den til sidst. Hold den kort (højst ca. 40 linjer). Flyt gamle ting til docs/historik.md. -->
 
 ## Nu
-- Udgivelse 0.11.1-beta er gjort klar (29. nov. 2026): kun færdig-tjekkets rettelse til Antigravity (`executionNum > 0`). Venter på ejerens ja til push og pull request; tag og ZIP laves af `release.yml`, når den flettes. Før den: 0.11.0-beta (pull request 32).
+- Seneste udgivelse: 0.11.1-beta (pull request 40, GitHub-release v0.11.1-beta, 29. nov. 2026): færdig-tjekkets rettelse til Antigravity (`executionNum > 0`). Ikke udgivet endnu: reglerne om små ting i samme chat og om at tilbyde at gøre det, ejeren skal godkende.
 - Kittets hooks kører på kittet selv (vagten kun-registrér, gemmepunkter, færdig-tjek). Opsætningen (`.startkit/config.json`, `scripts/startkit/bevis.js`) ligger i git siden pull request 33, så den også findes i appens worktrees.
 - Ældre afsnit: `docs/historik.md`.
 
 ## Udgivelse 0.11.1-beta (29. nov. 2026)
-- Lavet som pull request 32: `startkit/VERSION` = 0.11.1-beta (ejeren godkendte), `node tools/byg.js` (de to plugin-kopier af VERSION), banneret i `README.md`/`README.da.md`, og "Ikke udgivet endnu" blev til "0.11.1-beta (29. november 2026)" i begge ændringslogge. `release.yml` er ikke ændret (samme installere som 0.11.0-beta).
+- Lavet som pull request 40: `startkit/VERSION` = 0.11.1-beta (ejeren godkendte), `node tools/byg.js` (de to plugin-kopier af VERSION), banneret i `README.md`/`README.da.md`, og "Ikke udgivet endnu" blev til "0.11.1-beta (29. november 2026)" i begge ændringslogge. `release.yml` er ikke ændret (samme installere som 0.11.0-beta).
 - Afprøvet: `node tools/byg.js --tjek` grøn, `node tests/run.js` grøn (alle 13 testfiler, også tjekket for navne og brugermapper i `opsaet`), nøglescan `sh startkit/assets/pre-commit --scan`: ingen nøgler.
 - Før du deler: punkt 2 (hemmeligheder) tjekket som ovenfor. Punkt 3-6 (login, penge, rigtige mennesker, hvad en fremmed ser) gælder ikke for en ZIP med kode og tekst. Ikke tjekket: ZIP-filen fra `release.yml`, før den er lavet.
 
@@ -21,10 +21,11 @@
 
 ## Sidst lavet (29. nov. 2026)
 - Ny regel i kittet (`AGENTS.skabelon.md`, `viden.md`, da+en, Codex og Antigravity) og i kittets egen `CLAUDE.md`: små ting, der hører til opgaven (tekst, README, lille rettelse, udgivelse), tages med i samme chat. Ingen ny chat/session for dem. Ønsket af ejeren. Test i `tests/forbedringer.test.js`. Kun en tekstregel, ingen lås; ikke prøvet i en rigtig chat.
+- Ny regel i kittet (`AGENTS.skabelon.md`, da+en) og i `CLAUDE.md`: skal noget have ejerens ok (push, flette, udgive, slette), så tilbyder AI'en at gøre det og gør det selv på et ja. Ønsket af ejeren. Test i `tests/forbedringer.test.js`. Kun en tekstregel; ikke prøvet i en rigtig chat.
 
 ## Næste skridt
+- Sprog-sporet (`confident-jones-ecb9ed`) kan tages op, når ejeren vil.
 - Prøv hele forløbet i en rigtig chat i et testprojekt (`docs/afproevning-fundament.md`).
-- Ejeren siger ja til push og pull request for 0.11.1-beta (se ovenfor). Sprog-sporet (`confident-jones-ecb9ed`) kan komme bagefter.
 - `interview.md` (8 runder) og `research.md` bruges nu kun af projekttrinnet; overvej senere, om de skal kortes.
 - Hvis ejeren vil have en lås for modelvalg: prøv hook'en ved modelskift igen i en ny chat (`docs/modelvalg-som-laas.md`).
 

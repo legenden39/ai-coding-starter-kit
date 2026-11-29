@@ -23,6 +23,7 @@ Owner: {{NAVN}}. Only the owner approves new or changed agreements.
 - Never guess. If you do not know, say "I don't know", and suggest how we find out.
 - Choices that are hard to undo (structure, database, new tools): lay out 2-3 options with a recommendation, and let the owner choose.
 - Ask the owner before you: {{ALDRIG_UDEN_OK}}.
+- If something needs the owner's OK (push, merge, release, delete), offer to do it ("Shall I merge it for you?"), and do it yourself on a yes. Do not ask the owner to do it by hand.
 - If you are in doubt: {{VED_TVIVL}}.
 - If the owner says "that mistake again": write the mistake in `docs/recurring-mistakes.md`, and suggest a lock (a hook or a test), not a new text rule.
 - If the owner writes "what now?": read `STATUS.md`, run `git status`, and look at the latest commits. Answer briefly with: where we are, one suggestion for the next task, whether there are open problems or unsaved changes to deal with first, and which model fits (cheap for the simple, strong for the hard). Do not start until the owner has said yes.
