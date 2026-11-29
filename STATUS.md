@@ -24,6 +24,7 @@
 - Ny regel i kittet (`AGENTS.skabelon.md`, da+en) og i `CLAUDE.md`: skal noget have ejerens ok (push, flette, udgive, slette), så tilbyder AI'en at gøre det og gør det selv på et ja. Ønsket af ejeren. Test i `tests/forbedringer.test.js`. Kun en tekstregel; ikke prøvet i en rigtig chat.
 
 ## Næste skridt
+- **Del-tjek før noget lægges ud** (idé fra den lukkede kladde #14, koden ligger på grenen `claude/claude-udgave`): et script, der kun læser og leder efter nøgler i den byggede mappe (`dist`, `build`, `out`, `public`), som git og nøgletjekket før commit ikke ser, og efter Supabase service_role-nøgler, `.env`- og `.git`-filer i det, der lægges ud, og hemmelige navne sendt til browseren (fx `NEXT_PUBLIC_..._SECRET`). Viser kun filnavn og slags, aldrig nøglen. Skal laves på ny oven på det nuværende kit (også Antigravity, da+en), og `foer-du-deler.md` skal pege på det. Stærk model (sikkerhed).
 - Sprog-sporet (`confident-jones-ecb9ed`) kan tages op, når ejeren vil.
 - Prøv hele forløbet i en rigtig chat i et testprojekt (`docs/afproevning-fundament.md`).
 - `interview.md` (8 runder) og `research.md` bruges nu kun af projekttrinnet; overvej senere, om de skal kortes.
