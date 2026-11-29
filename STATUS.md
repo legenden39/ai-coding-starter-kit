@@ -7,6 +7,7 @@
 - Kittets hooks på kittet selv (valg c, pull request 25): se nedenfor. Ikke udgivet i en ny version endnu.
 
 ## Sidst lavet (27. nov. 2026)
+- **Udgivelse 0.11.0-beta** (grenen `claude/udgiv-0-11-0-beta-e3c8cc`, venter på ejerens ja til at flette): `startkit/VERSION`, plugin-kopierne, README-bannerne og begge ændringslogge er sat til 0.11.0-beta; ændringsloggen siger, hvad der ikke er afprøvet (kilde: afprøvningen nedenfor). "Fjern det igen" i README nævner nu Antigravity, og udgivelsesteksten i `release.yml` nævner Antigravity-installationsfilerne. Afprøvet: `node tools/byg.js --tjek` og `node tests/run.js` grønne (13/13 på Windows); en lokal ZIP pakket med samme filliste som `release.yml` indeholder `startkit/gemini/` og begge Gemini-installationsfiler. Den rigtige ZIP laves først af GitHub efter fletning.
 - **Afprøvning af Antigravity-udgaven og vagt-rettelsen på Windows** (fra `main` e7ab546, testprojekt `Documents\startkit-test-antigravity`):
   - (1) `installer-gemini.cmd` (svar `j`): **virker**. Exit 0, kittet ligger i `~\.gemini\config\skills\startkit`, `vaerktoej.json` = gemini, `SKILL.md` er Antigravity-udgaven. `opsaet.js` lavede `.agents/hooks.json` med `".*"`-matcher og alle 4 hændelser.
   - (2) Vagten, kaldt direkte med Antigravitys JSON: `view_file` på `.env`, `Get-Content .env`, `write_to_file` og `replace_file_content` på `.agents/hooks.json` giver alle `deny`.

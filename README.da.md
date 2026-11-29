@@ -2,7 +2,7 @@
 
 [English](README.md) · Dansk
 
-> **Beta, version 0.10.0-beta.** En prøveudgave: der vil være fejl. Se [ændringer](CHANGELOG.da.md).
+> **Beta, version 0.11.0-beta.** En prøveudgave: der vil være fejl. Se [ændringer](CHANGELOG.da.md).
 
 **Gør din AI til en makker, du kan stole på.** Startkittet sætter faste regler og sikkerhedsnet op i dit projekt, så AI'en ikke glemmer, ikke sletter dit arbejde og ikke siger "færdig", før det virker. Du behøver ikke kunne kode.
 
@@ -301,7 +301,7 @@ Der er to statusfiler, og de er ikke det samme: `STATUS.md` handler om dit proje
 <details>
 <summary><b>Fjern det igen</b></summary>
 
-Slet mappen `C:\Users\<dig>\.agents\skills\startkit` (Claude Code: `C:\Users\<dig>\.claude\skills\startkit`). Herunder står Codex' filnavne; i Claude Code hedder de to filer `.claude/settings.local.json` og `CLAUDE.md`. I et projekt: slet `scripts/startkit/`, `.githooks/`, `.startkit/` og startkittets poster i `.codex/hooks.json` (i Claude Code også `statusLine` og `blockWritesOutsideWorkingDirectories`, hvis du ikke vil beholde dem), fjern blokken mellem `startkit:start` og `startkit:slut` i `AGENTS.md`, slet `overblik.cmd`, og kør `git config --unset core.hooksPath`. `STATUS.md`, `docs/gentagne-fejl.md`, `docs/haenger-sammen.md`, `docs/foer-du-deler.md` og linjerne under "Tilføjet af startkittet" i `.gitignore` er dine egne nu; behold dem, eller slet dem, som du vil.
+Slet mappen `C:\Users\<dig>\.agents\skills\startkit` (Claude Code: `C:\Users\<dig>\.claude\skills\startkit`; Antigravity: `C:\Users\<dig>\.gemini\config\skills\startkit`). Herunder står Codex' filnavne; i Claude Code hedder de to filer `.claude/settings.local.json` og `CLAUDE.md`, og i Antigravity (Gemini-udgaven) `.agents/hooks.json` (slet posten `startkit`) og `GEMINI.md`. I et projekt: slet `scripts/startkit/`, `.githooks/`, `.startkit/` og startkittets poster i `.codex/hooks.json` (i Claude Code også `statusLine` og `blockWritesOutsideWorkingDirectories`, hvis du ikke vil beholde dem), fjern blokken mellem `startkit:start` og `startkit:slut` i `AGENTS.md`, slet `overblik.cmd`, og kør `git config --unset core.hooksPath`. `STATUS.md`, `docs/gentagne-fejl.md`, `docs/haenger-sammen.md`, `docs/foer-du-deler.md` og linjerne under "Tilføjet af startkittet" i `.gitignore` er dine egne nu; behold dem, eller slet dem, som du vil.
 
 </details>
 
