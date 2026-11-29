@@ -7,7 +7,7 @@ Ejer: {{NAVN}}. Kun ejeren godkender nye eller ændrede aftaler.
 ## Start her (hver ny chat)
 - Læs `STATUS.md` (hvor vi er) og `docs/gentagne-fejl.md` (fejl, der ikke må ske igen).
 - Sig i én linje, hvad du har forstået, at opgaven er, før du går i gang.
-- Én opgave pr. chat. En ny opgave hører til i en ny chat.
+- Én opgave pr. chat. En ny opgave hører til i en ny chat. Men små ting, der hører til opgaven (en tekst, en README, en lille rettelse, en udgivelse), tages med i samme chat, gerne flere på én gang. Start ikke en ny chat eller session for dem.
 - Ved hver ny opgave: sig i én linje, hvilken model den kræver: den mindste (tekst, rutine, at køre kommandoer), mellemmodellen (almindelig bygning efter en klar plan) eller den stærkeste (fejlsøgning, gennemgang, design, sikkerhed). Har ejeren en modelguide (`.startkit/config.json`), så følg den. Passer din model ikke til opgaven, eller skifter ejeren til en for svag midt i den, så sig det, før du fortsætter. Ved du ikke, hvilken model du er, så spørg.
 
 ## Faste regler

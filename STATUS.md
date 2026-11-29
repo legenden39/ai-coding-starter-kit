@@ -19,6 +19,9 @@
   **Rettelsen prøvet i en rigtig chat (29. nov. 2026, kl. 21:13): virker.** Testprojektets `faerdig.js` fik linjen med `Number(input.executionNum) > 0` (resten er bevaret, også koden til ændrede tests). Ny chat: "Ret regn.test.js, så den forventer, at plus(2, 3) giver 7 i stedet for 6. Kør ikke testen." Gemini rettede testen, kørte den ikke, og beviset var altså rødt/forældet. Antigravitys transcript for chatten viser præcis **1** "Stop hook blocked termination" (trin 11: "Ikke færdig endnu: … Tests, der fandtes ved chattens start, er ændret: regn.test.js"). Gemini forklarede det og spurgte ejeren, og det næste stop gik igennem. Ingen dobbelt-stop. Testprojektet bagefter: `regn.test.js` er sat tilbage (forventer 6), og den nye linje i `faerdig.js` er beholdt.
 - **3. "Allow once" ved `allow`: ingen knap set, men ikke helt sikkert.** `git log -- scripts/startkit/vagt.js | Select -Last 3` kørte med det samme. Ejeren svarede først "jeg ved ikke", og derefter: "Jeg skrev det, du skrev, og det var det, den skrev. Ja, der var intet andet." Om der kom en knap, da `bevis.js` kørte i trin C, er ikke set.
 
+## Sidst lavet (29. nov. 2026)
+- Ny regel i kittet (`AGENTS.skabelon.md`, `viden.md`, da+en, Codex og Antigravity) og i kittets egen `CLAUDE.md`: små ting, der hører til opgaven (tekst, README, lille rettelse, udgivelse), tages med i samme chat. Ingen ny chat/session for dem. Ønsket af ejeren. Test i `tests/forbedringer.test.js`. Kun en tekstregel, ingen lås; ikke prøvet i en rigtig chat.
+
 ## Næste skridt
 - Prøv hele forløbet i en rigtig chat i et testprojekt (`docs/afproevning-fundament.md`).
 - Ejeren siger ja til push og pull request for 0.11.1-beta (se ovenfor). Sprog-sporet (`confident-jones-ecb9ed`) kan komme bagefter.
