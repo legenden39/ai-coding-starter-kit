@@ -15,8 +15,8 @@ Undervejs viste det sig, at gemmepunkter og færdig-tjek ikke kan køre uden vag
 ## Hvordan det virker
 
 - `.startkit/config.json` har `"vagt": "kun-registrer"` (engelsk: `"guard": "record-only"`). Kun den præcise værdi tæller; en ukendt værdi eller en ødelagt fil giver den almindelige, strenge vagt.
-- Ingen kopi af kittets scripts: hooks peger direkte på `startkit/scripts/projekt/`. Kun `scripts/startkit/bevis.js` (en omdirigering på én linje) ligger lokalt, fordi færdig-tjekkets besked nævner den sti. Den er holdt uden for git via `.git/info/exclude`.
-- Alt ligger lokalt og kommer ikke med i git: `.claude/settings.local.json`, `.startkit/`, omdirigeringen. Det eneste, der ændres i git, er kontakten i `vagt.js`, testen og scriptet `tools/hooks-lokalt.js`.
+- Ingen kopi af kittets scripts: hooks peger direkte på `startkit/scripts/projekt/`. Kun `scripts/startkit/bevis.js` (en omdirigering på én linje) ligger ved siden af, fordi færdig-tjekkets besked nævner den sti.
+- I git (siden 29. nov. 2026): `.startkit/config.json` og omdirigeringen. Grunden: skrivebordsappen kører hver chat i sin egen worktree. Worktreen fik hook-indstillingerne med, men ikke de lokale filer, så beviset kunne aldrig laves, færdig-tjekket stoppede efter hver besked, og vagten kørte streng. Resten af `.startkit/` (bevis, puls, gemmepunkter) og `.claude/settings.local.json` er stadig lokalt.
 - Færdig-tjekket kræver et grønt bevis (`node tools/byg.js --tjek` og `node tests/run.js`), når kode er ændret i en chat.
 
 ## Sæt op (eller sæt op igen i et nyt checkout)

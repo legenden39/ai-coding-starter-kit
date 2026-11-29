@@ -1,0 +1,7 @@
+{
+  "vagt": "kun-registrer",
+  "tjek": [
+    "node tools/byg.js --tjek",
+    "node tests/run.js"
+  ]
+}

@@ -6,7 +6,9 @@
 // Hvad det giver: gemmepunkt i starten af hver chat og færdig-tjek, når AI'en vil stoppe (se docs/hooks-paa-kittet-selv.md).
 // Hvad det ikke giver: vagtens afvisninger. Vagten kører i kun-registrér-tilstand, fordi dens egne filer er det, projektet bygger.
 // Der laves ingen kopi af kittets scripts: hooks peger direkte på startkit/scripts/projekt/. Kun en lille omdirigering
-// (scripts/startkit/bevis.js) lægges lokalt, fordi færdig-tjekkets besked nævner den sti. Den holdes uden for git.
+// (scripts/startkit/bevis.js) lægges ved siden af, fordi færdig-tjekkets besked nævner den sti.
+// Omdirigeringen og .startkit/config.json ligger i git, så hver worktree (skrivebordsappen laver én pr. chat) har dem.
+// Scriptet skriver dem alligevel, så de kan gendannes. Kun .claude/settings.local.json er rent lokal.
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
@@ -26,10 +28,11 @@ skriv(p(".startkit", "config.json"), JSON.stringify(config, null, 2) + "\n");
 
 // 2. Omdirigering, så "node scripts/startkit/bevis.js" virker uden en kopi af koden.
 skriv(p("scripts", "startkit", "bevis.js"), 'require("../../startkit/scripts/projekt/bevis.js");\n');
+// Ældre udgaver af scriptet holdt omdirigeringen uden for git via .git/info/exclude. Den linje fjernes nu igen.
 const exclude = execFileSync("git", ["rev-parse", "--git-path", "info/exclude"], { cwd: rod, encoding: "utf8" }).trim();
 const excludeFil = path.resolve(rod, exclude);
 const har = fs.existsSync(excludeFil) ? fs.readFileSync(excludeFil, "utf8") : "";
-if (!/^\/scripts\/startkit\/$/m.test(har)) skriv(excludeFil, har.replace(/\s*$/, "") + (har ? "\n" : "") + "/scripts/startkit/\n");
+if (/^\/scripts\/startkit\/\r?$/m.test(har)) skriv(excludeFil, har.replace(/^\/scripts\/startkit\/\r?\n?/m, ""));
 
 // 3. Hooks i .claude/settings.local.json (ligger uden for git). Kun kittets egne poster røres.
 const sti = (fil) => `STARTKIT_VAERKTOEJ=claude node "${slash(p("startkit", "scripts", "projekt", fil))}"`;
