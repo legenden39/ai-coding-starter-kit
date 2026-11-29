@@ -2,6 +2,14 @@
 
 Gamle afsnit flyttet fra `STATUS.md` (nyeste først). Kun til opslag.
 
+## Prøvet 29. nov. 2026: færdig-tjekket i en frisk worktree (efter pull request 33)
+- Worktreen var lavet fra `main` med `7faa702`; `.startkit/config.json` og `scripts/startkit/bevis.js` fandtes uden at køre noget.
+- Afprøvet: vagten kalder sig selv i worktreen (`.startkit/vagt-puls.json` fik nyt tidspunkt), chattens start er husket, og vagten kører i kun-registrér (intet blev afvist, heller ikke læsning af indstillingsfilerne).
+- Afprøvet (færdig-tjekket kaldt direkte med chattens rigtige id): efter en prøvekommentar i `tools/hooks-lokalt.js` og uden bevis svarer det `block` ("Ikke færdig endnu …"). Efter `node scripts/startkit/bevis.js` (GRØNT, alle testfiler) svarer det ok. Prøvekommentaren er fjernet igen.
+- I selve chatten: Stop-hook'en kører først, når en tur slutter, så den kunne ikke ses undervejs. Prøveændringen blev fjernet før turens slut, og `.md`-filer tæller ikke som kode, så koden var som ved start, og færdig-tjekket har intet at stoppe for.
+- IKKE afprøvet: en tur, der slutter med ændret kode og uden bevis (at appen så faktisk viser stoppet), og om stoppet kommer igen ved senere beskeder. Det kræver en ny chat med flere beskeder.
+- Gemmepunkt: der kom intet nyt ved chattens start. Det er forventet: worktreen var ren, og der laves kun et gemmepunkt, når noget er ændret siden sidste commit.
+
 ## Fundet (29. nov. 2026): færdig-tjekket stopper igen og igen i worktrees
 - **Årsag:** skrivebordsappen kører hver chat i sin egen worktree (`.claude/worktrees/...`). Worktreen får en kopi af `.claude/settings.local.json` (hooks peger på hovedmappens scripts), men IKKE `.startkit/` og `scripts/startkit/bevis.js`; de ligger kun i hovedmappen, fordi `tools/hooks-lokalt.js` kun blev kørt dér, og de er holdt uden for git. Hooks regner projektets rod ud fra chattens mappe, altså worktreen. Derfor: (1) der findes aldrig et `.startkit/bevis.json` i worktreen, og beviset kan ikke laves, fordi stien i beskeden ikke findes; (2) så snart en kodefil er ændret i chatten, er koden "ændret siden start" resten af chatten, så færdig-tjekket stopper én gang efter HVER besked, også når intet er ændret siden sidst; (3) uden `.startkit/config.json` kører vagten i streng tilstand, ikke kun-registrér. Afprøvet i denne chat: vagten afviste to rene læse-kommandoer, fordi de nævnte indstillingsfilernes navne.
 - Ikke afprøvet: præcis hvornår appen kopierer `settings.local.json` til worktreen (kun set, at filen ligger der).
