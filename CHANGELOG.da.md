@@ -8,12 +8,19 @@ Alle udgaver er betaer. Ingen af dem er afprøvet i Codex af den, der har lavet 
 
 ## Ikke udgivet endnu
 
+Intet endnu.
+
+## 0.11.0-beta (27. november 2026)
+
+Udgave til Antigravity (Gemini), en vagt der ser på argumenterne i stedet for værktøjernes navne, og færre unødige stop ved rene læse-kommandoer.
+
 - **Vagten spørger ikke længere ved rene læse-kommandoer (PowerShell Select, Join-Path m.fl.):** før blev fx `git log -- <kittets fil> | Select -Last 3` stoppet, fordi `Select` og `Join-Path` manglede på listen over læse-ord. Samtidig lukket to huller: kommandoer inde i PowerShells `( ... )` og i `"$( ... )"` bliver nu også tjekket, så fx `Get-Content (Remove-Item <kittets fil>)` stoppes. `.env` stoppes stadig altid.
 - **Udgave til Antigravity (Gemini):** fuld udgave på dansk og engelsk med regelfilen `GEMINI.md`, skill-mappen `~/.gemini/config/skills/startkit` (`/startkit`), hooks i `.agents/hooks.json` (`SessionStart`, `PreToolUse`, `PostToolUse` til loop-stop og `Stop`), bygger (`tools/byg-gemini.js` → `startkit/gemini/`), installationsfiler (`installer-gemini.cmd`, `install-gemini-english.cmd`, `install.ps1 -Vaerktoej gemini`) og automatiske tests på begge sprog (`tests/gemini.test.js`). At Antigravity faktisk kalder `.agents/hooks.json` (`PreToolUse`) er bevist i praksis på Windows; hele forløbet er endnu ikke kørt igennem af et menneske i Antigravity.
 - **Små rettelser fra gennemgangen:** `opsaet.js` bruger nu det valgte værktøjs navn i stedet for fast "Codex"; Claude-udgaven af `SKILL.md` nævner nu alle fire hooks i `/hooks`; `hvorfor-blev-jeg-stoppet.md` / `why-was-i-stopped.md` forklarer nu også loop-stoppet; `tjek-opsaetning.js` tjekker nu også `statuslinje.js`, `haenger-sammen.md` og `foer-du-deler.md`; små dansk/engelsk-rettelser i README; `tests/noeglescan.test.js` virker nu på Windows, også når Git's `usr\bin` ikke ligger i `PATH`.
 - **Vagten i Antigravity ser på argumenterne, ikke kun navnet:** Antigravitys værktøjsnavne er ikke dokumenteret samlet, så vagten kaldes nu før alle værktøjer (`matcher: ".*"`) og tjekker alle stier og alt indhold, uanset hvad værktøjet hedder. Før slap fx `write_to_file` på `.agents/hooks.json` og `view_file` på `.env` igennem. Loop-stoppet stopper på samme måde alt, der ikke ligner læsning.
 - **Codex beholder vejledningen om `/hooks`:** opsætningen siger igen til Codex-brugere, at hooks skal godkendes med `/hooks`. Antigravity har sin egen tekst.
 - **Neutralt eksempel i `haenger-sammen.md`:** eksemplet bruger nu en hjemmeside (forside, om os, kontakt) på begge sprog.
+- **Ikke afprøvet i denne udgave:** afprøvningen på Windows 27. nov. (se `STATUS.md`) viste, at `installer-gemini.cmd` virker, og at vagten og færdig-tjekket svarer rigtigt, når de kaldes direkte med Antigravitys JSON. Men intet er set i en rigtig Antigravity-chat endnu. Derfor ukendt: om Antigravity kalder hooks med matcheren `".*"`, om `continuationActive` virker, og om `allow` fjerner "Allow once". Også ukendt: hele `/startkit`-forløbet i Antigravity, `install.ps1` på Mac/Linux, og vagt-rettelsen for læse-kommandoer i en rigtig chat. Kendt fejl: `tjek-opsaetning.js` viser "Antigravity kalder vagten ✅" også efter et manuelt kald af `vagt.js`.
 
 ## 0.10.0-beta (november 2026)
 

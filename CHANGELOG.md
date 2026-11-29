@@ -8,12 +8,19 @@ All editions are betas. None of them has been tried in Codex by the person who m
 
 ## Not released yet
 
+Nothing yet.
+
+## 0.11.0-beta (November 27, 2026)
+
+An edition for Antigravity (Gemini), a guard that looks at the arguments instead of the tool names, and fewer needless stops on plain read commands.
+
 - **The guard no longer asks on plain read commands (PowerShell Select, Join-Path and others):** before, e.g. `git log -- <kit file> | Select -Last 3` was stopped, because `Select` and `Join-Path` were missing from the list of read words. At the same time two holes are closed: commands inside PowerShell's `( ... )` and inside `"$( ... )"` are now checked too, so e.g. `Get-Content (Remove-Item <kit file>)` is stopped. `.env` is still always stopped.
 - **Edition for Antigravity (Gemini):** full edition in English and Danish with the rules file `GEMINI.md`, skill folder `~/.gemini/config/skills/startkit` (`/startkit`), hooks in `.agents/hooks.json` (`SessionStart`, `PreToolUse`, `PostToolUse` for loop stop, and `Stop`), builder (`tools/byg-gemini.js` → `startkit/gemini/`), installers (`install-gemini-english.cmd`, `installer-gemini.cmd`, `install.ps1 -Vaerktoej gemini`), and automated tests in both languages (`tests/gemini.test.js`). That Antigravity actually invokes `.agents/hooks.json` (`PreToolUse`) has been verified on Windows; the whole flow has not yet been run through by a human in Antigravity.
 - **Small fixes from review:** `opsaet.js` now uses the chosen tool's name instead of hardcoded "Codex"; the Claude Code `SKILL.md` now lists all four hooks in `/hooks`; `why-was-i-stopped.md` / `hvorfor-blev-jeg-stoppet.md` now also explain the loop stop; `tjek-opsaetning.js` now checks `statuslinje.js`, `what-goes-together.md` and `before-you-share.md`; small Danish/English fixes in README; `tests/noeglescan.test.js` now passes on Windows even when Git's `usr\bin` is not on `PATH`.
 - **The guard in Antigravity looks at the arguments, not just the name:** Antigravity's tool names are not documented in one place, so the guard is now called before every tool (`matcher: ".*"`) and checks every path and all content, whatever the tool is called. Before, e.g. `write_to_file` on `.agents/hooks.json` and `view_file` on `.env` got through. The loop stop likewise stops everything that does not look like reading.
 - **Codex keeps the `/hooks` guidance:** setup again tells Codex users that the hooks must be approved with `/hooks`. Antigravity has its own text.
 - **Neutral example in `what-goes-together.md`:** the example now uses a website (home, about, contact) in both languages.
+- **Not tried in this edition:** the test on Windows on Nov 27 (see `STATUS.md`, Danish) showed that `installer-gemini.cmd` works, and that the guard and the done-check answer correctly when called directly with Antigravity's JSON. But nothing has been seen in a real Antigravity chat yet. So it is unknown whether Antigravity calls the hooks with the matcher `".*"`, whether `continuationActive` works, and whether `allow` removes "Allow once". Also unknown: the whole `/startkit` flow in Antigravity, `install.ps1` on Mac/Linux, and the read-command fix to the guard in a real chat. Known bug: `tjek-opsaetning.js` shows "Antigravity calls the guard ✅" (in Danish: "Antigravity kalder vagten ✅") even after `vagt.js` was called by hand.
 
 ## 0.10.0-beta (November 2026)
 
