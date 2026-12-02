@@ -3,6 +3,7 @@
 <!-- AI'en læser denne fil i starten af hver chat og opdaterer den til sidst. Hold den kort (højst ca. 40 linjer). Flyt gamle ting til docs/historik.md. -->
 
 ## Nu
+- **Ny konto (2. dec. 2026): læs `docs/overdragelse.md` først.** Tre grene til kittet ligger kun på ejerens pc (wikien, færdig-tjek af ændrede tests, afprøvning af hele forløbet) og skal pushes til `backup/overdragelse-2/...`.
 - Seneste udgivelse: 0.11.1-beta (pull request 40, GitHub-release v0.11.1-beta, 29. nov. 2026): færdig-tjekkets rettelse til Antigravity (`executionNum > 0`). Ikke udgivet endnu: reglerne om små ting i samme chat og om at tilbyde at gøre det, ejeren skal godkende.
 - Kittets hooks kører på kittet selv (vagten kun-registrér, gemmepunkter, færdig-tjek). Opsætningen (`.startkit/config.json`, `scripts/startkit/bevis.js`) ligger i git siden pull request 33, så den også findes i appens worktrees.
 - Ældre afsnit: `docs/historik.md`.
