@@ -21,12 +21,19 @@ git push origin gemini/wiki-og-tavle-2:backup/overdragelse-2/wiki-og-tavle-2
 git push origin claude/afproevning-forloeb-d3cc33:backup/overdragelse-2/afproevning-forloeb
 ```
 
+## Ejerens beslutninger om wiki og kontrolrum (kun stået i en chat)
+- **Fuld wiki i fundamentet fra start (beslutning 26. nov.), ikke en light-udgave.** Strukturen er fuld fra dag ét: mapper efter emne, én side pr. beslutning med nummer, status, baggrund og historik. Den starter næsten tom og vokser. Grund: hellere for meget end for lidt skrevet ned, og ingen dyr omlægning senere. Forlæg: den generelle del (afsnit 1-11) af `wiki-metode.md` i ejerens andet projekt (kun læsning; intet om det projekt må stå i kittet).
+- **Overblikket skal blive et visuelt kontrolrum** (`overblik.js`) efter forlæg fra ejerens andet projekt: "Kører lige nu", "Venter på dig", "Anbefalet næste skridt" med knappen "Kopiér prompt" og model, "Status og advarsler", "Noter og idéer", "Hvor kommer du fra (sidste 7 dage)". Mørkt, enkelt, kun målte fakta.
+- Begge dele blev givet til Gemini i Antigravity (ca. 27. nov.) på grenen `gemini/wiki-og-tavle` (senere `gemini/wiki-og-tavle-2`). Det er uvist, om Gemini er færdig. Arbejdet ligger kun i kittets hovedmappe på ejerens pc.
+- Kittets hovedmappe er den eneste mappe på pc'en med `.git` som mappe; `.claude/worktrees/*` er arbejdskopier.
+- Ejeren foretrækker: Gemini bygger, Claude gennemgår før `main`. Stærk model i dag: Opus.
+
 ## Ejeren skal selv gøre (på GitHub)
 - "About" på repoets forside nævner kun "Codex/ChatGPT edition". Ret til: "… Works with Claude Code, Codex (ChatGPT) and Antigravity (Gemini). English and Danish." og tilføj emneord (`gemini`, `antigravity`, `claude-code`, `codex`, `chatgpt`, `ai-coding`).
 
 ## Næste opgaver (i denne rækkefølge)
 1. Red de fire ting ovenfor (push til `backup/overdragelse-2/...`). Billig model.
-2. Wikien ind i fundamentet: gennemgå `backup/overdragelse-2/wiki-og-tavle-2`, læg 2-3 muligheder frem, byg det valgte (da+en, tests, README). Stærk model.
+2. Wiki og kontrolrum: gennemgå `backup/overdragelse-2/wiki-og-tavle-2` mod beslutningerne ovenfor (fuld wiki, kontrolrum), ret det, der mangler (da+en, tests, README), og lav en pull request. Stærk model.
 3. Færdig-tjek ser ændrede tests: gennemgå `03bb1a5`, pull request. Stærk model.
 4. Prøv hele `/startkit`-forløbet færdigt (`docs/afproevning-fundament.md`), og lav den engelske tjekliste. Stærk model til fejlsøgning.
 5. Resten står under "Næste skridt" i `STATUS.md` (del-tjek før noget lægges ud, m.m.).
