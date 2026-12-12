@@ -8,6 +8,7 @@ Alle udgaver er betaer. Ingen af dem er afprøvet i Codex af den, der har lavet 
 
 ## Ikke udgivet endnu
 
+- **Tjekliste-vagt for alle dine projekter (Codex og Claude Code):** opsætningen lægger en hook i brugermappen. Efter en opgave med rettede filer går AI'en projektets `.claude/tjekliste.md` igennem, skriver "Brugt fra tjeklisten: …" og spørger, om noget nyt skal på listen; uden liste tilbyder den at starte en. En tjekliste-hook, du selv har, røres ikke, og den kan fravælges med `--uden-tjekliste`. Ny `tests/tjekliste.test.js`. Testet automatisk; ikke prøvet i en rigtig chat.
 - **Tilbyd at gøre det, ejeren skal godkende:** regelfilen (`AGENTS.md`) siger nu, at AI'en tilbyder at pushe, flette, udgive eller slette ("Skal jeg flette den for dig?") og gør det selv på et ja, i stedet for at bede ejeren gøre det i hånden. Ny test i `tests/forbedringer.test.js` på begge sprog.
 - **Små ting i samme chat:** regelfilen (`AGENTS.md`) og `viden.md` (Codex og Antigravity) siger nu, at små ting, der hører til opgaven (en tekst, en README, en lille rettelse, en udgivelse), tages med i samme chat, gerne flere på én gang. AI'en starter ikke en ny chat eller session for dem. "Én opgave pr. chat" gælder stadig for nye opgaver. Ny test i `tests/forbedringer.test.js` på begge sprog.
 

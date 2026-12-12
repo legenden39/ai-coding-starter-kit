@@ -5,6 +5,9 @@ const path = require("path");
 const { execFileSync, spawnSync } = require("child_process");
 
 const KIT = path.join(__dirname, "..", "startkit");
+
+// Opsætningen skriver også i brugerens egne mapper (tjekliste-vagten). Testene må aldrig røre de rigtige.
+for (const navn of ["CLAUDE_CONFIG_DIR", "CODEX_HOME"]) process.env[navn] = fs.mkdtempSync(path.join(os.tmpdir(), "startkit-hjem-"));
 let antal = 0, fejl = 0;
 
 function tjek(navn, betingelse, detalje) {

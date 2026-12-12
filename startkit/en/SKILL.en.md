@@ -68,6 +68,8 @@ Show first what will happen: `node <skill folder>/scripts/opsaet.js <project fol
 - `.startkit/config.json` (which commands prove that things work) and `.startkit/why-was-i-stopped.md`,
 - the undo help: `.startkit/how-to-undo.md`. Explain it: at the start of every chat a save point is taken automatically (a snapshot of the files, only on the person's own computer), and `node scripts/startkit/fortryd.js` shows them and restores files.
 
+**The checklist hook (applies to all projects).** The setup also puts a hook in the person's own user folder, meaning outside the project (`--dry-run` shows where). After a task with changed files it asks the AI to go through the project's `.claude/checklist.md`, end with "Used from the checklist: …" and ask whether something new belongs on the list; if the project has no list, it only offers to start one. Say this before you run the setup: if the person does not want it, add `--no-checklist`. If the person already has their own checklist hook, it is not touched.
+
 Then, with the person's ok: `git config core.hooksPath .githooks` (switches on the key check).
 
 **The hooks must be approved by the person.** Codex does not run new hooks until they have been looked through: ask the person to type `/hooks` and approve the two from the starter kit, and say yes to trusting the project folder. Then start a new chat, so they are loaded.
