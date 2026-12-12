@@ -24,6 +24,7 @@ flowchart LR
 | 💾 **Restore points** | A broken file is gone | Every chat starts with a copy you can get back |
 | ✅ **Done-check** | It says "done", and it does not work | It may only say "done" once it has been tried |
 | 🔁 **Mistake list** | It makes the same mistake again and again | The mistake is written down, and repeats are stopped* |
+| ☑️ **Checklist** (Codex and Claude Code, all your projects) | Steps you have to repeat are forgotten | The AI goes through the project's checklist and says which points it used |
 | 🗺️ **Overview** | You don't know where you are | One page shows what is done and what is next |
 
 The kit never chooses for you. It shows what will happen first and waits for your yes.
@@ -285,6 +286,7 @@ Everything in the kit is open, so anyone can read what it does.
 | `docs/what-goes-together.md` | Things that belong together: when a new one of the kind arrives, it should also get the same as the others. |
 | `scripts/startkit/vagt.js` | The guard: stops keys in code, deletion of work, and skipping of checks. |
 | `scripts/startkit/faerdig.js` and `bevis.js` | The done-check: "done" requires green proof for the code as it is right now. |
+| `hooks/tjekliste.js` in your user folder (`.claude` or `.codex`; not Antigravity) | The checklist hook for all your projects. Skip it with `--no-checklist`. An existing checklist hook of your own is not touched. |
 | `.githooks/pre-commit` | Key check before every commit, and a lock on the length of `AGENTS.md`. |
 | `scripts/startkit/overblik.js` | The overview page on your own computer. |
 | `overview.cmd` | Shortcut: double-click to open the overview page in your browser. |
@@ -317,7 +319,7 @@ There are two status files, and they are not the same: `STATUS.md` is about your
 <details>
 <summary><b>Remove it again</b></summary>
 
-Delete the folder `C:\Users\<you>\.agents\skills\startkit` (Claude Code: `C:\Users\<you>\.claude\skills\startkit`; Antigravity: `C:\Users\<you>\.gemini\config\skills\startkit`). Codex's file names are used below; in Claude Code the two files are called `.claude/settings.local.json` and `CLAUDE.md`, and in Antigravity (the Gemini edition) `.agents/hooks.json` (delete the `startkit` entry) and `GEMINI.md`. In a project: delete `scripts/startkit/`, `.githooks/`, `.startkit/` and the kit's entries in `.codex/hooks.json` (in Claude Code also `statusLine` and `blockWritesOutsideWorkingDirectories`, if you do not want to keep them), remove the block between `startkit:start` and `startkit:slut` in `AGENTS.md`, delete `overview.cmd`, and run `git config --unset core.hooksPath`. `STATUS.md`, `docs/recurring-mistakes.md`, `docs/what-goes-together.md`, `docs/before-you-share.md` and the lines under "Added by the starter kit" in `.gitignore` are yours now; keep them or delete them as you like.
+Delete the folder `C:\Users\<you>\.agents\skills\startkit` (Claude Code: `C:\Users\<you>\.claude\skills\startkit`; Antigravity: `C:\Users\<you>\.gemini\config\skills\startkit`). Codex's file names are used below; in Claude Code the two files are called `.claude/settings.local.json` and `CLAUDE.md`, and in Antigravity (the Gemini edition) `.agents/hooks.json` (delete the `startkit` entry) and `GEMINI.md`. In a project: delete `scripts/startkit/`, `.githooks/`, `.startkit/` and the kit's entries in `.codex/hooks.json` (in Claude Code also `statusLine` and `blockWritesOutsideWorkingDirectories`, if you do not want to keep them), remove the block between `startkit:start` and `startkit:slut` in `AGENTS.md`, delete `overview.cmd`, and run `git config --unset core.hooksPath`. The checklist hook is in your user folder: delete `hooks/tjekliste.js` in `.claude` (or `.codex`) and its entries in `settings.json` (in Codex: `hooks.json`). `STATUS.md`, `docs/recurring-mistakes.md`, `docs/what-goes-together.md`, `docs/before-you-share.md` and the lines under "Added by the starter kit" in `.gitignore` are yours now; keep them or delete them as you like.
 
 </details>
 

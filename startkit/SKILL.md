@@ -66,6 +66,8 @@ Vis først, hvad der sker: `node <skill-mappen>/scripts/opsaet.js <projektmappe>
 - `.startkit/config.json` (hvilke kommandoer der beviser, at tingene virker) og `.startkit/hvorfor-blev-jeg-stoppet.md`,
 - fortryd-hjælpen: `.startkit/saadan-fortryder-du.md`. Forklar den: i starten af hver chat tages der automatisk et gemmepunkt (et øjebliksbillede af filerne, kun på personens egen computer), og `node scripts/startkit/fortryd.js` viser dem og henter filer tilbage.
 
+**Tjekliste-vagten (gælder alle projekter).** Opsætningen lægger også en hook i personens egen brugermappe, altså uden for projektet (`--toer` viser hvor). Efter en opgave med rettede filer beder den AI'en gå projektets `.claude/tjekliste.md` igennem, slutte med "Brugt fra tjeklisten: …" og spørge, om noget nyt skal på listen; har projektet ingen liste, tilbyder den kun at starte en. Sig det, før du kører opsætningen: vil personen ikke have den, så tilføj `--uden-tjekliste`. Har personen allerede sin egen tjekliste-hook, røres den ikke.
+
 Derefter, med personens ok: `git config core.hooksPath .githooks` (tænder nøgletjekket).
 
 **Hooks skal godkendes af personen selv.** Codex kører ikke nye hooks, før de er set igennem: bed personen skrive `/hooks` og godkende de to fra startkittet, og sige ja til, at projektmappen er betroet. Start derefter en ny chat, så de bliver indlæst.

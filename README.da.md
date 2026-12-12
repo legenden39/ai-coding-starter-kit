@@ -24,6 +24,7 @@ flowchart LR
 | 💾 **Gemmepunkter** | En ødelagt fil er væk | Hver chat starter med en kopi, du kan hente tilbage |
 | ✅ **Færdig-tjek** | Den siger "færdig", og det virker ikke | Den må først sige "færdig", når det er prøvet |
 | 🔁 **Fejlliste** | Den laver den samme fejl igen og igen | Fejlen skrives ned, og gentagelser bliver stoppet* |
+| ☑️ **Tjekliste** (Codex og Claude Code, alle dine projekter) | Ting, der skal gentages, bliver glemt | AI'en går projektets tjekliste igennem og siger, hvilke punkter den brugte |
 | 🗺️ **Overblik** | Du ved ikke, hvor du er | Én side viser, hvad der er lavet, og hvad der er næste skridt |
 
 Kittet vælger aldrig for dig. Det viser først, hvad der sker, og venter på dit ja.
@@ -285,6 +286,7 @@ Alt i kittet er åbent, så enhver kan læse, hvad det gør.
 | `docs/haenger-sammen.md` | Ting, der hører sammen: når der kommer en ny af slagsen, skal den også have det samme som de andre. |
 | `scripts/startkit/vagt.js` | Vagten: stopper nøgler i kode, sletning af arbejde, og at kontroller springes over. |
 | `scripts/startkit/faerdig.js` og `bevis.js` | Færdig-tjekket: "færdig" kræver et grønt bevis for den kode, der ligger der nu. |
+| `hooks/tjekliste.js` i din brugermappe (`.claude` eller `.codex`; ikke Antigravity) | Tjekliste-vagten til alle dine projekter. Fravælges med `--uden-tjekliste`. Har du selv en tjekliste-hook, røres den ikke. |
 | `.githooks/pre-commit` | Nøgletjek før hver commit, og en lås på længden af `AGENTS.md`. |
 | `scripts/startkit/overblik.js` | Overblikssiden på din egen computer. |
 | `overblik.cmd` | Genvej: dobbeltklik for at åbne overblikssiden i browseren. |
@@ -301,7 +303,7 @@ Der er to statusfiler, og de er ikke det samme: `STATUS.md` handler om dit proje
 <details>
 <summary><b>Fjern det igen</b></summary>
 
-Slet mappen `C:\Users\<dig>\.agents\skills\startkit` (Claude Code: `C:\Users\<dig>\.claude\skills\startkit`; Antigravity: `C:\Users\<dig>\.gemini\config\skills\startkit`). Herunder står Codex' filnavne; i Claude Code hedder de to filer `.claude/settings.local.json` og `CLAUDE.md`, og i Antigravity (Gemini-udgaven) `.agents/hooks.json` (slet posten `startkit`) og `GEMINI.md`. I et projekt: slet `scripts/startkit/`, `.githooks/`, `.startkit/` og startkittets poster i `.codex/hooks.json` (i Claude Code også `statusLine` og `blockWritesOutsideWorkingDirectories`, hvis du ikke vil beholde dem), fjern blokken mellem `startkit:start` og `startkit:slut` i `AGENTS.md`, slet `overblik.cmd`, og kør `git config --unset core.hooksPath`. `STATUS.md`, `docs/gentagne-fejl.md`, `docs/haenger-sammen.md`, `docs/foer-du-deler.md` og linjerne under "Tilføjet af startkittet" i `.gitignore` er dine egne nu; behold dem, eller slet dem, som du vil.
+Slet mappen `C:\Users\<dig>\.agents\skills\startkit` (Claude Code: `C:\Users\<dig>\.claude\skills\startkit`; Antigravity: `C:\Users\<dig>\.gemini\config\skills\startkit`). Herunder står Codex' filnavne; i Claude Code hedder de to filer `.claude/settings.local.json` og `CLAUDE.md`, og i Antigravity (Gemini-udgaven) `.agents/hooks.json` (slet posten `startkit`) og `GEMINI.md`. I et projekt: slet `scripts/startkit/`, `.githooks/`, `.startkit/` og startkittets poster i `.codex/hooks.json` (i Claude Code også `statusLine` og `blockWritesOutsideWorkingDirectories`, hvis du ikke vil beholde dem), fjern blokken mellem `startkit:start` og `startkit:slut` i `AGENTS.md`, slet `overblik.cmd`, og kør `git config --unset core.hooksPath`. Tjekliste-vagten ligger i din brugermappe: slet `hooks/tjekliste.js` i `.claude` (eller `.codex`) og dens poster i `settings.json` (i Codex: `hooks.json`). `STATUS.md`, `docs/gentagne-fejl.md`, `docs/haenger-sammen.md`, `docs/foer-du-deler.md` og linjerne under "Tilføjet af startkittet" i `.gitignore` er dine egne nu; behold dem, eller slet dem, som du vil.
 
 </details>
 

@@ -30,6 +30,8 @@ const STIER = {
 const SAERLIGE = {
   // ===== dansk =====
   "SKILL.md": [
+    // Tjekliste-vagten sættes kun op i Codex og Claude Code.
+    ["**Tjekliste-vagten (gælder alle projekter).** Opsætningen lægger også en hook i personens egen brugermappe, altså uden for projektet (`--toer` viser hvor). Efter en opgave med rettede filer beder den AI'en gå projektets `.claude/tjekliste.md` igennem, slutte med \"Brugt fra tjeklisten: …\" og spørge, om noget nyt skal på listen; har projektet ingen liste, tilbyder den kun at starte en. Sig det, før du kører opsætningen: vil personen ikke have den, så tilføj `--uden-tjekliste`. Har personen allerede sin egen tjekliste-hook, røres den ikke.\n\n", ""],
     ["description: Startkit til Codex og ChatGPT.", "description: Startkit til Antigravity (Gemini)."],
     ["Kittet er bygget om fra en Claude-udgave og er ikke afprøvet i Codex af den, der har lavet det.", "Udgaven til Antigravity er bygget ud fra udgaven til @@CODEX@@. Delene er testet automatisk, og at Antigravity kalder hooks er prøvet på Windows, men hele forløbet er ikke kørt igennem i Antigravity af et menneske."],
     ["Bed personen skrive `/status` (forbrug og grænser) og `/model` (hvilke modeller der findes), og fortælle dig, hvad der står.", "Bed personen tjekke under **Settings → Model Selection** i Antigravity, hvilke modeller der kan vælges, og fortælle dig, hvad der står."],
@@ -73,6 +75,8 @@ const SAERLIGE = {
 
   // ===== engelsk =====
   "en/SKILL.en.md": [
+    // Tjekliste-vagten sættes kun op i Codex og Claude Code.
+    ["**The checklist hook (applies to all projects).** The setup also puts a hook in the person's own user folder, meaning outside the project (`--dry-run` shows where). After a task with changed files it asks the AI to go through the project's `.claude/checklist.md`, end with \"Used from the checklist: …\" and ask whether something new belongs on the list; if the project has no list, it only offers to start one. Say this before you run the setup: if the person does not want it, add `--no-checklist`. If the person already has their own checklist hook, it is not touched.\n\n", ""],
     ["description: Starter kit for Codex and ChatGPT.", "description: Starter kit for Antigravity (Gemini)."],
     ["The kit was rebuilt from a Claude edition and has not been tried in Codex by the person who made it.", "The edition for Antigravity is built from the edition for @@CODEX@@. The parts are tested automatically, and Antigravity calling hooks has been verified on Windows, but the whole run has not been taken through Antigravity by a human."],
     ["Ask the person to type `/status` (usage and limits) and `/model` (which models exist), and tell you what it says.", "Ask the person to check **Settings → Model Selection** in Antigravity to see which models can be chosen, and tell you what it says."],

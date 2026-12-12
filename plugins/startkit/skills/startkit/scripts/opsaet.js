@@ -2,6 +2,7 @@
 //
 //   node opsaet.js <projektmappe> --toer     viser, hvad der vil ske, uden at skrive noget (på engelsk: --dry-run)
 //   node opsaet.js <projektmappe>            skriver filerne
+//   ... --uden-tjekliste                    springer tjekliste-vagten over (på engelsk: --no-checklist)
 //
 // Samme profil giver altid samme resultat, og scriptet kan køres igen uden at lave dubletter.
 // Personens egne filer overskrives ikke: i regelfilen (AGENTS.md i Codex, CLAUDE.md i Claude Code) røres kun blokken
@@ -10,6 +11,7 @@
 const fs = require("fs");
 const path = require("path");
 const { harNoegle } = require("./projekt/regler");
+const tjekliste = require("./tjekliste-opsaet");
 const { t, sprog, fil, vaerktoej, vt, FORBUDSREGLER } = require("./projekt/tekster");
 
 const ASSETS = path.join(__dirname, "..", "assets");
@@ -198,6 +200,20 @@ function plan(root, raa) {
   return trin;
 }
 
+function saetTjekliste(toer) {
+  console.log(t("ops.tl.titel"));
+  try {
+    const trin = tjekliste.plan(vaerktoej(), sprog(), t("ops.tl.status"));
+    const noegle = { ny: "ops.h.ny", uaendret: "ops.h.uaendret", opdateres: "ops.h.opdateres", egen: "ops.h.findes", ulaeselig: "ops.h.findes" }[trin.handling];
+    const note = t(trin.handling === "egen" ? "ops.tl.egen" : trin.handling === "ulaeselig" ? "ops.tl.ulaeselig" : "ops.tl.note");
+    console.log(`  ${t(noegle).padEnd(20)} ${trin.vis}  (${note})`);
+    if (!toer) tjekliste.udfoer(trin);
+  } catch (e) {
+    // Projektet er sat op; en fejl her må ikke få det til at se ud, som om intet virkede.
+    console.log(t("ops.tl.fejl", { fejl: e.code || e.message }));
+  }
+}
+
 function main() {
   const args = process.argv.slice(2);
   const toer = args.includes("--toer") || args.includes("--dry-run");
@@ -227,6 +243,9 @@ function main() {
     // Mac og Linux kører kun en hook, der er markeret som kørbar. Windows er ligeglad.
     if (!toer && x.rel === ".githooks/pre-commit" && fs.existsSync(path.join(root, x.rel))) fs.chmodSync(path.join(root, x.rel), 0o755);
   }
+  // Tjekliste-vagten gælder alle brugerens projekter og sættes derfor op uden for projektmappen.
+  // Den findes kun til Codex og Claude Code.
+  if (vaerktoej() !== "gemini" && !args.includes("--uden-tjekliste") && !args.includes("--no-checklist")) saetTjekliste(toer);
   const agents = trin.find((x) => x.rel === vt("regelfil")).indhold.split("\n").length;
   if (agents > 80) console.log(t("ops.lang", { linjer: agents }));
   if (!(profil.tjek_kommandoer || []).length) console.log(t("ops.ingen.tjek"));
